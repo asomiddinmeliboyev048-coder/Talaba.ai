@@ -8,8 +8,9 @@ Talabalar uchun AI akademik yordamchi Telegram bot.
 - Referat va Mustaqil ish uchun bosqichma-bosqich so'rov.
 - Google Gemini API orqali matn yaratish.
 - Natijani PDF va Word (DOCX) formatida olish.
-- Qo'lda yozuv: foydalanuvchi matnini oddiy yoki realistik ko'rinishda PDF qilish.
-- Oq, chiziqli yoki katakli qog'oz; ko'k yoki qora ruchka tanlovi.
+- Qo'lda yozuv: foydalanuvchi yuborgan JPG/PNG/WEBP namunasidan yozuv uslubini tahlil qilib, Gemini yordamida qo'lda yozilgandek A4 sahifalar yaratish.
+- Ish turi, fan, mavzu, savollar, sahifalar soni, til, qog'oz turi va ruchka rangini tugmalar/bosqichlar orqali tanlash.
+- Har bir sahifani 4K o'lchamdagi JPEG hujjat sifatida yuborish.
 - Render Web Service uchun FastAPI health endpoint.
 
 ## Rejalashtirilgan imkoniyatlar
@@ -59,6 +60,7 @@ Render Environment Variables:
 - `ADMIN_ID`
 - `GEMINI_API_KEY`
 - `GEMINI_MODEL` (ixtiyoriy)
+- `HANDWRITING_IMAGE_MODEL` (ixtiyoriy, standart: `gemini-3.1-flash-lite-image`)
 - `APP_ENV=production`
 - `LOG_LEVEL=INFO`
 
@@ -81,4 +83,4 @@ Gemini bepul tarifining modelga bog'liq RPM/TPM/RPD limitlari bor. Limit tugagan
 
 ## Hozirgi holat
 
-Referat, Mustaqil ish va matnni qo'lyozma PDFga aylantirish modullari mavjud. Prezentatsiya, konspekt, test generatori va Premium to'lov oqimi keyingi bosqichlarda ishlab chiqiladi.
+Referat, Mustaqil ish va namuna asosida AI qo'lyozma yaratish modullari mavjud. AI yaratgan qo'lyozma rasmlaridagi matnni topshirishdan oldin tekshirish tavsiya etiladi. Prezentatsiya, konspekt, test generatori va Premium to'lov oqimi keyingi bosqichlarda ishlab chiqiladi.
