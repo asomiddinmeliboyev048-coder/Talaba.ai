@@ -1,10 +1,12 @@
+import asyncio
+
 from google import genai
 
 from config import settings
 
 
 class GeminiService:
-    """Small async wrapper around the Google Gemini Developer API."""
+    """Async wrapper around the Google Gemini Developer API."""
 
     def __init__(self) -> None:
         if not settings.gemini_api_key:
@@ -12,11 +14,14 @@ class GeminiService:
         self.client = genai.Client(api_key=settings.gemini_api_key)
 
     async def generate_text(self, prompt: str) -> str:
-        response = await self.client.aio.models.generate_content(
-            model=settings.gemini_model,
-            contents=prompt,
+        response = await asyncio.wait_for(
+            self.client.aio.models.generate_content(
+                model=settings.gemini_model,
+                contents=prompt,
+            ),
+            timeout=120,
         )
-        text = response.text
-        if not text:
+        generated = response.text
+        if not generated:
             raise RuntimeError("Gemini returned an empty response")
-        return text.strip()
+        return generated.strip()
