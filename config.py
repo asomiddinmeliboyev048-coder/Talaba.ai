@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     admin_id: int | None = Field(default=None, alias="ADMIN_ID")
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
     gemini_model: str = Field(default="gemini-2.5-flash", alias="GEMINI_MODEL")
+    handwriting_image_model: str = Field(default="gemini-3.1-flash-lite-image", alias="HANDWRITING_IMAGE_MODEL")
     app_env: Literal["development", "production"] = Field(
         default="development", alias="APP_ENV"
     )
