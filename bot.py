@@ -5,6 +5,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 
 from config import settings
+from handlers.generation import router as generation_router
 from handlers.menu import router as menu_router
 from handlers.start import router as start_router
 
@@ -21,6 +22,7 @@ def create_bot() -> Bot:
 def create_dispatcher() -> Dispatcher:
     dispatcher = Dispatcher()
     dispatcher.include_router(start_router)
+    dispatcher.include_router(generation_router)
     dispatcher.include_router(menu_router)
     return dispatcher
 
