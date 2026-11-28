@@ -1,6 +1,8 @@
 from aiogram import F, Router
 from aiogram.types import CallbackQuery
 
+from handlers.generation import begin_generation
+
 router = Router(name="menu")
 
 SERVICE_LABELS = {
@@ -15,14 +17,20 @@ SERVICE_LABELS = {
 
 
 @router.callback_query(F.data.startswith("service:"))
-async def service_placeholder(callback: CallbackQuery) -> None:
+async def service_selected(callback: CallbackQuery) -> None:
     service_key = (callback.data or "").split(":", maxsplit=1)[-1]
+    if service_key in {"referat", "independent_work"}:
+        await callback.answer()
+        if callback.message:
+            await begin_generation(callback.message, service_key)
+        return
+
     service_name = SERVICE_LABELS.get(service_key, "Tanlangan xizmat")
     await callback.answer()
     if callback.message:
         await callback.message.answer(
-            f"📌 <b>{service_name}</b> moduli tanlandi.\n\n"
-            "Bu modul keyingi ishlab chiqish bosqichida ishga tushiriladi."
+            f"📌 <b>{service_name}</b> moduli hozir ishlab chiqilmoqda. "
+            "Hozircha Referat va Mustaqil ish generatorlaridan foydalanishingiz mumkin."
         )
 
 
@@ -32,5 +40,6 @@ async def premium_placeholder(callback: CallbackQuery) -> None:
     if callback.message:
         await callback.message.answer(
             "👑 <b>Talaba AI Premium</b>\n\n"
-            "7 kunlik va 30 kunlik tariflar tez orada shu yerda ko'rsatiladi."
+            "Premium tariflari va administrator orqali to'lovni tasdiqlash "
+            "moduli keyingi bosqichda ishga tushiriladi."
         )
