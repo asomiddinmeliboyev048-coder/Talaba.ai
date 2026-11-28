@@ -9,8 +9,9 @@ Talabalar uchun AI akademik yordamchi Telegram bot.
 - Google Gemini API orqali matn yaratish.
 - Natijani PDF va Word (DOCX) formatida olish.
 - Qo'lda yozuv: foydalanuvchi yuborgan JPG/PNG/WEBP namunasidan yozuv uslubini tahlil qilib, Gemini yordamida qo'lda yozilgandek A4 sahifalar yaratish.
+- Mavzu, fan yoki bilet savollari bo'yicha Google Search grounding orqali ma'lumot izlash, matnni sahifalarga ajratish va manbalarni ko'rsatish.
 - Ish turi, fan, mavzu, savollar, sahifalar soni, til, qog'oz turi va ruchka rangini tugmalar/bosqichlar orqali tanlash.
-- Har bir sahifani 4K o'lchamdagi JPEG hujjat sifatida yuborish.
+- Nano Banana 2.1 yordamida native 4K tasvir yaratish va har bir sahifani yuqori sifatli JPEG hujjat sifatida yuborish.
 - Render Web Service uchun FastAPI health endpoint.
 
 ## Rejalashtirilgan imkoniyatlar
