@@ -5,15 +5,15 @@ Talabalar uchun AI akademik yordamchi Telegram bot.
 ## Ishlayotgan imkoniyatlar
 
 - Telegram botning start menyusi.
-- Referat yaratish uchun bosqichma-bosqich so'rov.
-- Mustaqil ish yaratish uchun bosqichma-bosqich so'rov.
+- Referat va Mustaqil ish uchun bosqichma-bosqich so'rov.
 - Google Gemini API orqali matn yaratish.
 - Natijani PDF va Word (DOCX) formatida olish.
+- Qo'lda yozuv: foydalanuvchi matnini oddiy yoki realistik ko'rinishda PDF qilish.
+- Oq, chiziqli yoki katakli qog'oz; ko'k yoki qora ruchka tanlovi.
 - Render Web Service uchun FastAPI health endpoint.
 
 ## Rejalashtirilgan imkoniyatlar
 
-- Realistik va oddiy handwriting rejimlari.
 - Prezentatsiya, konspekt va test generatori.
 - Rasm/PDF topshiriqlarini tahlil qilish.
 - Supabase orqali foydalanuvchi va fayl tarixini saqlash.
@@ -26,7 +26,7 @@ Talabalar uchun AI akademik yordamchi Telegram bot.
 - Aiogram 3 (Telegram bot)
 - FastAPI + Uvicorn (Render health server)
 - Google Gemini Developer API
-- python-docx / ReportLab
+- python-docx / ReportLab / Pillow
 
 ## Lokal ishga tushirish
 
@@ -40,11 +40,7 @@ Talabalar uchun AI akademik yordamchi Telegram bot.
    pip install -r requirements.txt
    ```
 4. `.env.example` faylidan nusxa olib `.env` yarating.
-5. `.env` ichida quyidagilarni to'ldiring:
-   - `BOT_TOKEN` — BotFather tokeni
-   - `ADMIN_ID` — administrator Telegram ID
-   - `GEMINI_API_KEY` — Google AI Studio API key
-   - `GEMINI_MODEL` — ixtiyoriy, default `gemini-2.5-flash`
+5. `.env` ichida `BOT_TOKEN`, `ADMIN_ID` va `GEMINI_API_KEY` qiymatlarini kiriting.
 6. Ishga tushiring:
    ```bash
    uvicorn app:app --host 0.0.0.0 --port 8000
@@ -53,6 +49,7 @@ Talabalar uchun AI akademik yordamchi Telegram bot.
 
 ## Render Web Service
 
+- Service type: **Web Service**
 - Build command: `pip install -r requirements.txt`
 - Start command: `uvicorn app:app --host 0.0.0.0 --port $PORT`
 - Health check path: `/health`
@@ -65,9 +62,10 @@ Render Environment Variables:
 - `APP_ENV=production`
 - `LOG_LEVEL=INFO`
 
+FastAPI health server va Telegram polling bitta Web Service jarayonida ishlaydi. Shu sababli alohida Background Worker kerak emas. UptimeRobot `/health` manzilini tekshirishi mumkin, ammo Render tarifining uyqu/ishlash cheklovlarini bekor qilmaydi.
+
 ## Testlar
 
-Lokal testlar:
 ```bash
 pip install -r requirements-dev.txt
 pytest -q
@@ -83,4 +81,4 @@ Gemini bepul tarifining modelga bog'liq RPM/TPM/RPD limitlari bor. Limit tugagan
 
 ## Hozirgi holat
 
-Bu MVPning birinchi ishlaydigan bosqichi. Faqat Referat va Mustaqil ish generatorlari Gemini bilan hujjat yaratadi. Boshqa menyu bo'limlari hali ishlab chiqilmoqda.
+Referat, Mustaqil ish va matnni qo'lyozma PDFga aylantirish modullari mavjud. Prezentatsiya, konspekt, test generatori va Premium to'lov oqimi keyingi bosqichlarda ishlab chiqiladi.
