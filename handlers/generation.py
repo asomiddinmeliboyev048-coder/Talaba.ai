@@ -27,12 +27,10 @@ def choice_keyboard(prefix: str, choices: list[tuple[str, str]]):
     return builder.as_markup()
 
 
-async def begin_generation(message: Message, service_key: str, state: FSMContext | None = None):
-    if state is not None:
-        await state.clear()
-    else:
-        # State is supplied by the menu handler in normal operation.
-        pass
+async def begin_generation(message: Message, service_key: str, state: FSMContext):
+    await state.clear()
+    await state.update_data(service_key=service_key)
+    await state.set_state(GenerationStates.topic)
     await message.answer(
         f"📝 <b>{SERVICE_NAMES[service_key]}</b> tayyorlaymiz.\n\n"
         "1/4. Ish mavzusini yuboring.\n"
