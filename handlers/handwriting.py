@@ -211,16 +211,17 @@ async def finish_handwriting(callback: CallbackQuery, state: FSMContext) -> None
     try:
         service = HandwritingAIService()
         total = data["pages"]
-        for page_number in range(1, total + 1):
-            page_text = await service.generate_page_text(
-                subject=data["subject"],
-                topic=data["topic"],
-                instructions=data["instructions"],
-                language=data["language"],
-                page=page_number,
-                total_pages=total,
-                work_type=data["work_type"],
-            )
+        await status.edit_text("🔎 Mavzu bo‘yicha ishonchli manbalar izlanmoqda va matn tayyorlanmoqda...")
+        page_texts, sources = await service.research_and_write_pages(
+            subject=data["subject"],
+            topic=data["topic"],
+            instructions=data["instructions"],
+            language=data["language"],
+            total_pages=total,
+            work_type=data["work_type"],
+        )
+        await status.edit_text("✍️ Matn tayyor. Endi namuna yozuv uslubida 4K sahifalar chizilmoqda...")
+        for page_number, page_text in enumerate(page_texts, start=1):
             image = await service.generate_handwritten_page(
                 text=page_text,
                 reference_image=data["sample_image"],
@@ -233,10 +234,16 @@ async def finish_handwriting(callback: CallbackQuery, state: FSMContext) -> None
                 caption=f"✍️ Qo‘lda yozuv — {page_number}/{total}-sahifa · A4 · 4K",
             )
             await status.edit_text(f"⏳ {page_number}/{total} sahifa tayyorlandi...")
-        await status.edit_text(
-            "✅ <b>Qo‘lyozma tayyor!</b>\n"
-            "Eslatma: AI yaratgan rasmdagi matnni topshirishdan oldin tekshirib chiqing."
+        final_message = (
+            "✅ <b>Qo‘lyozma tayyor!</b>\\n"
+            "AI mavzuni izlab o‘rgandi, matnni tuzdi va namuna yozuv uslubiga yaqin sahifalarni yaratdi.\\n\\n"
+            "⚠️ AI yaratgan rasmdagi matn, ayniqsa formulalar va imloni topshirishdan oldin tekshirib chiqing."
         )
+        if sources:
+            final_message += "\\n\\n<b>Foydalanilgan manbalar:</b>\\n" + "\\n".join(
+                f"• {source}" for source in sources[:5]
+            )
+        await status.edit_text(final_message, disable_web_page_preview=True)
     except Exception as exc:
         logger.exception("AI handwriting generation failed: %s", exc)
         await status.edit_text(
