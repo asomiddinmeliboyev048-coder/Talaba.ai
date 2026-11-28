@@ -1,7 +1,7 @@
 import asyncio
 from io import BytesIO
 
-from PIL import Image
+from PIL import Image, ImageOps
 from google import genai
 from google.genai import types
 
@@ -103,14 +103,11 @@ Visual requirements:
                 # Upscale to a portrait A4 canvas with a 4K long edge.
                 source = generated.convert("RGB")
                 target_w, target_h = 2715, 3840
-                scale = max(target_w / source.width, target_h / source.height)
-                resized = source.resize(
-                    (round(source.width * scale), round(source.height * scale)),
-                    Image.Resampling.LANCZOS,
+                resized = ImageOps.contain(
+                    source, (target_w, target_h), method=Image.Resampling.LANCZOS
                 )
-                left = max(0, (resized.width - target_w) // 2)
-                top = max(0, (resized.height - target_h) // 2)
-                page = resized.crop((left, top, left + target_w, top + target_h))
+                page = Image.new("RGB", (target_w, target_h), "white")
+                page.paste(resized, ((target_w - resized.width) // 2, (target_h - resized.height) // 2))
                 output = BytesIO()
                 page.save(output, format="JPEG", quality=94, optimize=True, dpi=(300, 300))
                 return output.getvalue()
